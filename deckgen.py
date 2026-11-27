@@ -275,7 +275,7 @@ class Deck:
 
 def build(content, out):
     d = Deck(THEME)
-    base = content.get("base", "")
+    base = content.get("base") or os.path.dirname(os.path.abspath(__file__))
     def res(p):
         return p if os.path.isabs(p) else os.path.join(base, p)
     for sl in content["slides"]:
